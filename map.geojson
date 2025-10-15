@@ -1,0 +1,67 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "properties": { "Name": "My Home" }, "geometry": { "coordinates": [106.7611640606691, -6.845064565295331], "type": "Point" }, "id": 0 },
+    { "type": "Feature", "properties": { "Name ": "Puskesmas Parungkuda" }, "geometry": { "coordinates": [106.76063988720955, -6.844361915497913], "type": "Point" }, "id": 1 },
+    {
+      "type": "Feature",
+      "properties": { "Name": "My Teritori" },
+      "geometry": {
+        "coordinates": [
+          [
+            [106.76111135810879, -6.8447250252712735],
+            [106.76086349311578, -6.8451663049686715],
+            [106.76160139005361, -6.8452426802593465],
+            [106.76111135810879, -6.8447250252712735]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "id": 2
+    },
+    {
+      "type": "Feature",
+      "properties": { "Name": "Cross" },
+      "geometry": {
+        "coordinates": [
+          [106.76118543270633, -6.844159281473594],
+          [106.76078087145021, -6.844642992462411],
+          [106.7607267400137, -6.844872118549105],
+          [106.76078372047351, -6.845675473342197]
+        ],
+        "type": "LineString"
+      },
+      "id": 3
+    },
+    { "type": "Feature", "properties": { "Name": "Ciambar" }, "geometry": { "coordinates": [106.79388021924382, -6.824784553668465], "type": "Point" }, "id": 4 },
+    {
+      "type": "Feature",
+      "properties": { "Name": "Wilayah Ciambar" },
+      "geometry": {
+        "coordinates": [
+          [
+            [106.7975203523016, -6.825756441925591],
+            [106.79628597198729, -6.819257701892738],
+            [106.79002795085893, -6.820141307690918],
+            [106.79100397250272, -6.827067580536934],
+            [106.7975203523016, -6.825756441925591]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "id": 5
+    },
+    {
+      "type": "Feature",
+      "properties": { "Name": "Pembatas" },
+      "geometry": {
+        "coordinates": [
+          [106.76965147235057, -6.821055477098611],
+          [106.78770134096959, -6.849298161812257]
+        ],
+        "type": "LineString"
+      },
+      "id": 6
+    }
+  ]
+}
