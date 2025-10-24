@@ -1,160 +1,246 @@
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 20px;
-            min-height: 100vh;
-        }
-        
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        
-        h1 {
-            text-align: center;
-            color: white;
-            margin-bottom: 10px;
-            font-size: 2.5em;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-        
-        .subtitle {
-            text-align: center;
-            color: rgba(255,255,255,0.9);
-            margin-bottom: 20px;
-            font-size: 1.2em;
-        }
-        
-        #mainMap {
-            height: 600px;
-            width: 100%;
-            border: 3px solid rgba(255,255,255,0.3);
-            border-radius: 12px;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-        }
-        
-        .info-panel {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            margin-top: 20px;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
-        }
-        
-        .info-panel h2 {
-            color: #667eea;
-            margin-bottom: 15px;
-        }
-        
-        .info-panel h3 {
-            color: #764ba2;
-            margin-top: 20px;
-            margin-bottom: 10px;
-        }
-        
-        .info-panel p {
-            line-height: 1.6;
-            color: #333;
-            margin-bottom: 10px;
-        }
-        
-        .info-panel ul {
-            margin-left: 20px;
-            line-height: 1.8;
-        }
-        
-        .info-panel ul li {
-            margin-bottom: 8px;
-        }
-        
-        .info-panel code {
-            background: #f4f4f4;
-            padding: 2px 6px;
-            border-radius: 3px;
-            font-family: 'Courier New', monospace;
-            color: #d63384;
-        }
-        
-        .alert {
-            background: #fff3cd;
-            border-left: 4px solid #ffc107;
-            padding: 15px;
-            margin-top: 15px;
-            border-radius: 5px;
-        }
-        
-        .alert strong {
-            color: #856404;
-        }
-        
-        .legend {
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
-            font-size: 13px;
-        }
-        
-        .legend h4 {
-            margin: 0 0 12px 0;
-            color: #333;
-            font-size: 15px;
-            border-bottom: 2px solid #667eea;
-            padding-bottom: 8px;
-        }
-        
-        .legend-item {
-            margin: 8px 0;
-            display: flex;
-            align-items: center;
-        }
-        
-        .legend-color {
-            width: 24px;
-            height: 24px;
-            margin-right: 10px;
-            border: 1px solid #999;
-            border-radius: 3px;
-        }
-        
-        .leaflet-popup-content {
-            font-size: 14px;
-            line-height: 1.5;
-        }
-        
-        .leaflet-popup-content b {
-            color: #667eea;
-        }
-        
-        .status {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: white;
-            padding: 10px 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-            font-size: 14px;
-            z-index: 1000;
-        }
-        
-        .status.loading {
-            background: #fff3cd;
-            color: #856404;
-        }
-        
-        .status.success {
-            background: #d1e7dd;
-            color: #0f5132;
-        }
-        
-        .status.error {
-            background: #f8d7da;
-            color: #842029;
-        }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  color: white;
+  margin-bottom: 10px;
+  font-size: 2.5em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 20px;
+  font-size: 1.2em;
+}
+
+#mainMap {
+  height: 700px;
+  width: 100%;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.info-panel {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-top: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.info-panel h2 {
+  color: #667eea;
+  margin-bottom: 15px;
+}
+
+.info-panel h3 {
+  color: #764ba2;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.legend {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  font-size: 13px;
+  max-width: 250px;
+}
+
+.legend h4 {
+  margin: 0 0 12px 0;
+  color: #333;
+  font-size: 15px;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 8px;
+}
+
+.legend-item {
+  margin: 8px 0;
+  display: flex;
+  align-items: center;
+}
+
+.legend-color {
+  width: 24px;
+  height: 24px;
+  margin-right: 10px;
+  border: 1px solid #999;
+  border-radius: 3px;
+}
+
+/* Custom Popup Styling */
+.custom-popup {
+  font-family: 'Segoe UI', sans-serif;
+  min-width: 250px;
+}
+
+.popup-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 12px 15px;
+  margin: -15px -20px 15px -20px;
+  border-radius: 12px 12px 0 0;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.popup-content {
+  padding: 5px 0;
+}
+
+.popup-row {
+  display: flex;
+  margin: 8px 0;
+  padding: 8px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  align-items: center;
+}
+
+.popup-label {
+  font-weight: 600;
+  color: #667eea;
+  margin-right: 8px;
+  min-width: 80px;
+}
+
+.popup-value {
+  color: #333;
+  flex: 1;
+}
+
+.risk-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.risk-high {
+  background: #ff4444;
+  color: white;
+}
+
+.risk-medium {
+  background: #ffaa00;
+  color: white;
+}
+
+.risk-low {
+  background: #22c55e;
+  color: white;
+}
+
+.popup-footer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e0e0e0;
+  font-size: 11px;
+  color: #666;
+  text-align: center;
+}
+
+/* Custom Tooltip Styling */
+.leaflet-tooltip {
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+  border-top-color: rgba(0, 0, 0, 0.85);
+}
+
+/* Highlight effect on hover */
+.leaflet-interactive:hover {
+  stroke-width: 5px !important;
+  filter: brightness(1.1);
+}
+
+.status {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  font-size: 14px;
+  z-index: 1000;
+  font-weight: 600;
+}
+
+.status.loading {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status.success {
+  background: #d1e7dd;
+  color: #0f5132;
+}
+
+.stats-box {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 14px;
+  opacity: 0.9;
+}

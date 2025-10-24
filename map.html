@@ -3,289 +3,73 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sistem Informasi Geografis - Parungkuda ke Ciambar</title>
+    <title>SIG Interaktif - Analisis Rawan Longsor Parungkuda</title>
+
+    <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Custom Style -->
     <link rel="stylesheet" href="style.css" />
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   </head>
+
   <body>
-    <div id="status" class="status loading">⏳ Loading GeoJSON...</div>
+    <div id="status" class="status loading">⏳ Loading Interactive Map...</div>
 
     <div class="container">
-      <h1>🗺️ Sistem Informasi Geografis</h1>
-      <p class="subtitle">Peta Interaktif: Parungkuda - Ciambar, Sukabumi</p>
+      <h1>🗺️ Sistem Informasi Geografis Interaktif</h1>
+      <p class="subtitle">Analisis Zona Rawan Longsor - Kecamatan Parungkuda</p>
 
       <div id="mainMap"></div>
 
-      <div class="info-panel">
-        <h2>📊 Informasi Proyek</h2>
-        <p><strong>Lokasi:</strong> Parungkuda - Ciambar, Kabupaten Sukabumi, Jawa Barat</p>
-        <p><strong>Proyeksi:</strong> Web Mercator (EPSG:3857)</p>
-        <p><strong>Fitur:</strong> 2 Base Maps (OSM & Satelit) + 3 Overlay Layers dari GeoJSON</p>
-
-        <h3>📝 Cara Menggunakan Custom GeoJSON:</h3>
-        <ol style="margin-left: 20px; line-height: 1.8">
-          <li>Buka <a href="https://geojson.io" target="_blank" style="color: #667eea">geojson.io</a></li>
-          <li>
-            Buat 3 jenis data geospasial:
-            <ul style="margin-top: 10px">
-              <li><strong>Point:</strong> Untuk markers (rumah, puskesmas, warung, dll)</li>
-              <li><strong>LineString:</strong> Untuk jalur jalan (Parungkuda → Ciambar)</li>
-              <li><strong>Polygon:</strong> Untuk batas wilayah (Parungkuda, Ciambar, dll)</li>
-            </ul>
-          </li>
-          <li>
-            Di setiap feature, tambahkan properties:
-            <ul style="margin-top: 10px">
-              <li><code>"name"</code> atau <code>"Name"</code>: Nama lokasi/objek</li>
-              <li><code>"type"</code>: Kategori (opsional: "poi", "road", "area")</li>
-              <li><code>"description"</code>: Deskripsi detail (opsional)</li>
-            </ul>
-          </li>
-          <li>Save/Export sebagai <code>map.geojson</code></li>
-          <li>Taruh file <code>map.geojson</code> di folder yang sama dengan <code>index.html</code></li>
-          <li>Refresh halaman, data GeoJSON lo akan otomatis muncul!</li>
-        </ol>
-
-        <div class="alert">
-          <strong>💡 Tips:</strong> Peta akan otomatis mendeteksi tipe geometri (Point/LineString/Polygon) dan memberikan styling berbeda untuk setiap jenis. Markers akan muncul untuk Point, garis untuk LineString, dan area transparan untuk
-          Polygon.
+      <div class="stats-box">
+        <h2 style="color: #667eea; margin-bottom: 10px">📊 Statistik Real-Time</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" id="stat-total">0</div>
+            <div class="stat-label">Total Fitur</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="stat-points">0</div>
+            <div class="stat-label">POI Markers</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="stat-lines">0</div>
+            <div class="stat-label">Jalur Jalan</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="stat-polygons">0</div>
+            <div class="stat-label">Area Wilayah</div>
+          </div>
         </div>
+      </div>
 
-        <h3>Fitur Peta:</h3>
-        <ul>
-          <li>Gunakan <strong>Layer Control</strong> di kanan atas untuk toggle base maps dan overlay layers</li>
-          <li>Klik pada marker, garis, atau poligon untuk melihat informasi detail</li>
-          <li>Zoom in/out untuk eksplorasi area lebih detail</li>
-          <li>Switch antara peta OSM dan Satelit sesuai kebutuhan analisis</li>
+      <div class="info-panel">
+        <h2>🎯 Fitur Interaktif Baru</h2>
+        <ul style="line-height: 2; margin-left: 20px">
+          <li>💡 <strong>Hover Tooltips:</strong> Arahkan mouse ke marker/poligon untuk melihat info cepat</li>
+          <li>🖱️ <strong>Rich Popups:</strong> Klik untuk detail lengkap dengan styling keren</li>
+          <li>🎨 <strong>Custom Icons:</strong> Ikon berbeda untuk tiap kategori (rumah, puskesmas, dll)</li>
+          <li>✨ <strong>Hover Effects:</strong> Highlight otomatis saat mouse diarahkan</li>
+          <li>📍 <strong>Smart Categorization:</strong> Otomatis deteksi tipe lokasi dari nama</li>
+          <li>🎭 <strong>Color Coding:</strong> Warna berbeda untuk setiap tingkat risiko</li>
         </ul>
 
-        <h3>Struktur Folder:</h3>
-        <pre style="background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto">
-project/
-├── index.html       (file ini)
-└── map.geojson      (file GeoJSON dari geojson.io)
-            </pre
-        >
+        <h3>🏷️ Kategori POI yang Didukung:</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 15px">
+          <div style="padding: 10px; background: #f0f9ff; border-radius: 8px; border-left: 4px solid #3b82f6">🏠 <strong>Residential:</strong> Home, Rumah, House</div>
+          <div style="padding: 10px; background: #fef2f2; border-radius: 8px; border-left: 4px solid #ef4444">🏥 <strong>Healthcare:</strong> Puskesmas, Klinik, Hospital</div>
+          <div style="padding: 10px; background: #f0fdf4; border-radius: 8px; border-left: 4px solid #22c55e">🏫 <strong>Education:</strong> Sekolah, School, Universitas</div>
+          <div style="padding: 10px; background: #fefce8; border-radius: 8px; border-left: 4px solid #eab308">⚠️ <strong>Hazard:</strong> Longsor, Bahaya, Warning</div>
+          <div style="padding: 10px; background: #faf5ff; border-radius: 8px; border-left: 4px solid #a855f7">🏪 <strong>Commercial:</strong> Toko, Warung, Mall</div>
+          <div style="padding: 10px; background: #ecfeff; border-radius: 8px; border-left: 4px solid #06b6d4">🚨 <strong>Emergency:</strong> Evakuasi, Shelter, Aman</div>
+        </div>
       </div>
     </div>
 
-    <script>
-      // Center point: Parungkuda
-      var center = [-6.845064565295331, 106.7611640606691];
-
-      // Initialize map
-      var map = L.map('mainMap').setView(center, 14);
-
-      // Status element
-      var statusEl = document.getElementById('status');
-
-      // ============================================
-      // BASE MAPS (2 Peta Dasar)
-      // ============================================
-
-      // 1. OpenStreetMap
-      var osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap contributors',
-        maxZoom: 19,
-      });
-
-      // 2. Satelit (Esri World Imagery)
-      var satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-        attribution: '© Esri',
-        maxZoom: 19,
-      });
-
-      // Set default base map
-      osmLayer.addTo(map);
-
-      // ============================================
-      // OVERLAY LAYERS (3 Lapisan dari GeoJSON)
-      // ============================================
-
-      var markersLayer = L.layerGroup();
-      var linesLayer = L.layerGroup();
-      var polygonsLayer = L.layerGroup();
-
-      // Add layers to map by default
-      markersLayer.addTo(map);
-      linesLayer.addTo(map);
-      polygonsLayer.addTo(map);
-
-      // ============================================
-      // CUSTOM ICONS
-      // ============================================
-
-      var defaultIcon = L.icon({
-        iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png',
-        iconSize: [25, 41],
-        iconAnchor: [12, 41],
-        popupAnchor: [1, -34],
-      });
-
-      var poiIcon = L.icon({
-        iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
-        iconSize: [25, 41],
-        iconAnchor: [12, 41],
-        popupAnchor: [1, -34],
-      });
-
-      // ============================================
-      // LOAD GEOJSON FROM FILE
-      // ============================================
-
-      fetch('map.geojson')
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error('File map.geojson tidak ditemukan');
-          }
-          return response.json();
-        })
-        .then((data) => {
-          statusEl.className = 'status success';
-          statusEl.innerHTML = '✅ GeoJSON Loaded Successfully!';
-
-          setTimeout(() => {
-            statusEl.style.display = 'none';
-          }, 3000);
-
-          // Process GeoJSON
-          L.geoJSON(data, {
-            pointToLayer: function (feature, latlng) {
-              // Untuk Point features -> masuk ke markersLayer
-              var icon = feature.properties.type === 'poi' ? poiIcon : defaultIcon;
-              var marker = L.marker(latlng, { icon: icon });
-              marker.addTo(markersLayer);
-              return marker;
-            },
-
-            style: function (feature) {
-              // Style untuk LineString dan Polygon
-              if (feature.geometry.type === 'LineString') {
-                return {
-                  color: feature.properties.color || '#FF4444',
-                  weight: 4,
-                  opacity: 0.8,
-                };
-              } else if (feature.geometry.type === 'Polygon') {
-                return {
-                  color: feature.properties.color || '#667eea',
-                  fillColor: feature.properties.fillColor || '#667eea',
-                  fillOpacity: 0.3,
-                  weight: 2,
-                };
-              }
-            },
-
-            onEachFeature: function (feature, layer) {
-              // Tambahkan popup untuk semua features
-              var popupContent = '<b>' + (feature.properties.name || feature.properties.Name || 'Unnamed') + '</b>';
-
-              if (feature.properties.description) {
-                popupContent += '<br>' + feature.properties.description;
-              }
-
-              if (feature.properties.type) {
-                popupContent += '<br><i>Type: ' + feature.properties.type + '</i>';
-              }
-
-              layer.bindPopup(popupContent);
-
-              // Distribusi ke layer yang sesuai
-              if (feature.geometry.type === 'LineString') {
-                layer.addTo(linesLayer);
-              } else if (feature.geometry.type === 'Polygon') {
-                layer.addTo(polygonsLayer);
-              }
-            },
-          });
-
-          // Auto-fit bounds to GeoJSON data
-          var bounds = L.geoJSON(data).getBounds();
-          if (bounds.isValid()) {
-            map.fitBounds(bounds, { padding: [50, 50] });
-          }
-        })
-        .catch((error) => {
-          statusEl.className = 'status error';
-          statusEl.innerHTML = '❌ Error: ' + error.message;
-
-          console.error('Error loading GeoJSON:', error);
-          console.log('📝 Cara mengatasi:');
-          console.log('1. Pastikan file map.geojson ada di folder yang sama dengan index.html');
-          console.log('2. Buat GeoJSON di https://geojson.io');
-          console.log('3. Save sebagai map.geojson');
-          console.log('4. Refresh halaman ini');
-
-          // Show alert with instructions
-          setTimeout(() => {
-            alert(
-              'File map.geojson tidak ditemukan!\n\n' +
-                'Langkah-langkah:\n' +
-                '1. Buka https://geojson.io\n' +
-                '2. Buat data geospasial (Point, LineString, Polygon)\n' +
-                '3. Save/Export sebagai map.geojson\n' +
-                '4. Taruh di folder yang sama dengan index.html\n' +
-                '5. Refresh halaman ini'
-            );
-          }, 1000);
-        });
-
-      // ============================================
-      // LAYER CONTROL
-      // ============================================
-
-      var baseMaps = {
-        '🗺️ OpenStreetMap': osmLayer,
-        '🛰️ Satelit': satelliteLayer,
-      };
-
-      var overlayMaps = {
-        '📍 Markers (Points)': markersLayer,
-        '🛣️ Jalur (Lines)': linesLayer,
-        '🏘️ Wilayah (Polygons)': polygonsLayer,
-      };
-
-      L.control
-        .layers(baseMaps, overlayMaps, {
-          position: 'topright',
-          collapsed: false,
-        })
-        .addTo(map);
-
-      // ============================================
-      // LEGEND
-      // ============================================
-
-      var legend = L.control({ position: 'bottomleft' });
-
-      legend.onAdd = function (map) {
-        var div = L.DomUtil.create('div', 'legend');
-        div.innerHTML = '<h4>📋 Legend</h4>';
-        div.innerHTML += '<div class="legend-item"><div class="legend-color" style="background: #FF4444;"></div>Batas Wilayah</div>';
-        div.innerHTML += '<p style="margin-top: 10px; font-size: 11px; color: #666;">Data dari map.geojson</p>';
-        return div;
-      };
-
-      legend.addTo(map);
-
-      // ============================================
-      // SCALE CONTROL
-      // ============================================
-      L.control
-        .scale({
-          imperial: false,
-          metric: true,
-          position: 'bottomright',
-        })
-        .addTo(map);
-
-      // ============================================
-      // CONSOLE INFO
-      // ============================================
-      console.log('🗺️ SIG Parungkuda-Ciambar Ready!');
-      console.log('📂 Waiting for map.geojson file...');
-      console.log('💡 Create your GeoJSON at https://geojson.io');
-    </script>
+    <!-- External JS -->
+    <script src="script.js"></script>
   </body>
 </html>
